@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Priyanshi Agrawal · UI/UX Designer</title>
+<meta name="claude:search" content="A playful, pastel portfolio website for a UI/UX designer named Priyanshi Agrawal. It has an animated illustrated girl avatar, four case-study intro pages, a hobbies section and a contact page. Looks like a bubbly sticker-style designer portfolio.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#FFFFFF;--ink:#2E2150;--card:#FBF9FF;--lilac:#E6DDFF;--peach:#FFD9C8;--mint:#CDF2E1;--sun:#FFF1BC;--pink:#FFCADF;--muted:#6B5F8E;--line:#CBBFF2}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Poppins,Nunito,system-ui,sans-serif;font-weight:700;line-height:1.2;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw;background:var(--bg)}
+.logo{font-family:Poppins,sans-serif;font-weight:700;font-size:20px;text-decoration:none}
+.logo span{display:inline-block;animation:spin 6s linear infinite}
+nav .links{display:flex;gap:8px;flex-wrap:wrap}
+nav a.l{text-decoration:none;font-weight:800;padding:6px 14px;border-radius:99px;border:2px solid transparent}
+nav a.l:hover,nav a.on{border-color:var(--line);background:var(--sun);color:#2E2150}
+main{max-width:1080px;margin:0 auto;padding:0 5vw 60px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;min-height:70vh}
+.hero h1{font-size:clamp(34px,5.6vw,62px)}
+.hero h1 .w{display:inline-block;animation:bob 3s ease-in-out infinite}
+.hero h1 .w:nth-child(2){animation-delay:.3s}.hero h1 .w:nth-child(3){animation-delay:.6s}
+.hero p{max-width:46ch;color:var(--muted);font-size:19px}
+.btn{display:inline-block;font:800 17px Nunito;text-decoration:none;padding:12px 24px;border-radius:99px;border:3px solid var(--line);background:var(--pink);color:#2E2150;box-shadow:4px 4px 0 var(--line);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn.alt{background:var(--mint)}
+.stage{position:relative;aspect-ratio:1;max-width:420px;margin:auto;width:100%}
+.blob{position:absolute;inset:6%;background:var(--lilac);border:3px solid var(--line);border-radius:58% 42% 55% 45%/50% 55% 45% 50%;animation:morph 8s ease-in-out infinite}
+.girl{position:absolute;inset:0;width:100%;height:100%;animation:bob 4s ease-in-out infinite}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4.5s infinite}
+.hand{transform-origin:240px 250px;animation:wave 1.6s ease-in-out infinite}
+.fl{position:absolute;font-size:34px;animation:float 5s ease-in-out infinite}
+.sticker{position:absolute;padding:6px 14px;border:3px solid var(--line);border-radius:99px;font-weight:800;font-size:14px;color:#2E2150;animation:float 6s ease-in-out infinite}
+.marq{overflow:hidden;border:3px solid var(--line);border-radius:99px;background:var(--sun);color:#2E2150;margin:30px 0}
+.marq div{display:flex;gap:36px;width:max-content;padding:10px 0;font-family:Poppins,sans-serif;font-weight:600;font-size:18px;animation:slide 22s linear infinite}
+section{margin-top:70px}
+h2{font-size:clamp(28px,4.4vw,42px);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.pc{display:block;text-decoration:none;border:3px solid var(--line);border-radius:28px;padding:20px;box-shadow:6px 6px 0 var(--line);color:#2E2150;transition:transform .2s;min-height:260px;position:relative;overflow:hidden}
+.pc:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.pc h3{font-size:28px;margin:60px 0 6px}
+.pc .big{position:absolute;right:-8px;top:-8px;font-size:84px;transition:transform .4s}
+.pc:hover .big{transform:rotate(20deg) scale(1.15)}
+.tag{display:inline-block;background:#fff;border:2px solid #2E2150;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;margin:2px 4px 2px 0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:26px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:3px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:800;color:#2E2150;cursor:default;transition:transform .2s}
+.chip:hover{animation:wig .4s}
+.phone{width:210px;height:400px;margin:auto;border:4px solid var(--line);border-radius:36px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:12px;animation:bob 4s ease-in-out infinite;box-shadow:8px 8px 0 var(--line)}
+.phone i{display:block;border-radius:14px;border:2px solid var(--line)}
+.crumb{display:inline-block;margin:20px 0;font-weight:800;text-decoration:none}
+.phero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:30px;border:3px solid var(--line);border-radius:36px;color:#2E2150}
+.phero h1{font-size:clamp(34px,5.6vw,58px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:18px}
+.step{border:3px solid var(--line);border-radius:24px;padding:18px;background:var(--card)}
+.step b{font-family:Poppins,sans-serif;font-size:18px;font-weight:600;display:block}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;flex-wrap:wrap}
+.cf{display:grid;gap:14px}
+.scard{border:3px solid var(--line);border-radius:28px;padding:22px;color:#2E2150;box-shadow:6px 6px 0 var(--line)}
+.scard h3{font-size:24px;margin-bottom:12px}
+.scard small{display:block;font-weight:800;margin:12px 0 4px}
+.tag.t{background:#2E2150;color:#fff}
+button.chip{font:800 16px Nunito,sans-serif;cursor:pointer}
+.bar{display:grid;grid-template-columns:120px 1fr 44px;gap:12px;align-items:center;margin:12px 0;font-weight:800}
+.tr{height:16px;border-radius:99px;background:var(--card);border:2px solid var(--line);overflow:hidden}
+.tr i{display:block;height:100%;background:var(--pink);border-radius:99px;transform-origin:left;animation:grow 1.2s ease-out both}
+@keyframes grow{from{transform:scaleX(0)}}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:12px 16px;width:100%}
+footer{text-align:center;padding:30px;color:var(--muted)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.stage{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .15s ease-out}
+.blob{transform:translateZ(-40px)}
+.girl{animation:bob3 4s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(46,33,80,.25))}
+.stage .fl,.stage .sticker{animation-name:float3}
+@keyframes bob3{0%,100%{transform:translateZ(50px) translateY(0)}50%{transform:translateZ(50px) translateY(-10px)}}
+@keyframes float3{0%,100%{transform:translateZ(90px) translateY(0)}50%{transform:translateZ(90px) translateY(-14px) rotate(6deg)}}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes wave{50%{transform:rotate(-22deg)}}
+@keyframes morph{50%{border-radius:42% 58% 45% 55%/55% 45% 55% 45%}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes wig{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@media (max-width:760px){.hero,.about,.phero{grid-template-columns:1fr}.hero{min-height:0;padding-top:10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home"><span>✿</span> priyanshi</a>
+  <div class="links">
+    <a class="l" href="#home">Home</a><a class="l" href="#work">Work</a><a class="l" href="#skills">Skills</a><a class="l" href="#hobbies">Hobbies</a><a class="l" href="#contact">Contact</a>
+  </div>
+</nav>
+<main id="app"></main>
+<footer>Made with doodles, chai and too many tabs · Priyanshi Agrawal</footer>
+
+<script>
+var EMAIL="priyanshiagrawal82@gmail.com";
+var P=[
+{id:"project-1",n:"Bloom",e:"🌱",c:"#A8E8CC",t:"Plant care app",role:"UX research, UI design, prototyping",tools:"Figma, FigJam, Maze",intro:"Bloom helps first-time plant parents remember to water, spot problems early and feel proud instead of guilty.",problem:"New plant owners kept forgetting care routines and gave up after losing their first plant.",steps:[["Listen","Interviewed 8 plant owners and mapped where they felt stuck."],["Sketch","Paper sketches of a friendly daily checklist."],["Design","A cheerful plant that reacts to how well it is cared for."],["Test","Usability tests cut onboarding from 6 steps to 3."]],res:"Testers completed their first plant setup in under a minute."},
+{id:"project-2",n:"Chai Run",e:"🛵",c:"#FFB79B",t:"Food delivery redesign",role:"Product design, UX audit",tools:"Figma, Notion",intro:"A redesign of a food delivery flow so ordering feels quick, clear and fun on small phones and slow networks.",problem:"Users abandoned carts because delivery fees and timings showed up too late.",steps:[["Audit","Reviewed the full ordering flow and listed 14 friction points."],["Rethink","Moved costs and time estimates to the first screen."],["Design","A bold card system with a playful rider tracker."],["Test","Cart drop-off fell in the prototype tests."]],res:"A clearer checkout that shows the full price before the user commits."},
+{id:"project-3",n:"Paisa Pal",e:"🐷",c:"#FFE08A",t:"Student money app",role:"UX design, branding, UI",tools:"Figma, Illustrator",intro:"Paisa Pal turns pocket money and budgeting into a tiny game students actually want to open.",problem:"Students find budgeting apps boring and stop tracking after a week.",steps:[["Survey","Asked 40 students how they handle money."],["Define","Chose three goals: track, save, split bills."],["Design","A piggy mascot and a weekly streak that rewards saving."],["Test","Most testers said they would use it daily."]],res:"A friendly money tracker with a mascot, goals and bill splitting."},
+{id:"project-4",n:"Kahani",e:"📖",c:"#C8B6FF",t:"Kids storytelling app",role:"UX design, illustration, motion",tools:"Figma, Procreate, After Effects",intro:"Kahani lets kids and parents read illustrated bedtime stories with small animations in every scene.",problem:"Parents wanted screen time that feels calm and shared, not noisy.",steps:[["Observe","Watched families at bedtime reading routines."],["Sketch","Hand-drawn storyboards for each scene."],["Animate","Gentle motion that responds to a tap."],["Test","Kids kept turning pages to see what moves next."]],res:"A calm reading experience with large touch targets and soft sound."}
+];
+var girl='<svg class="girl" viewBox="0 0 300 340" aria-label="Illustration of a smiling girl designer waving"><circle cx="150" cy="86" r="30" fill="#2E2150"/><rect x="170" y="40" width="8" height="52" rx="4" fill="#FFE08A" stroke="#2E2150" stroke-width="3" transform="rotate(25 174 66)"/><path d="M62 300q0-90 88-90t88 90z" fill="#FF9EC4" stroke="#2E2150" stroke-width="4"/><rect x="132" y="180" width="36" height="40" rx="14" fill="#F2BC9B" stroke="#2E2150" stroke-width="4"/><path d="M82 140q0-86 68-86t68 86q0 62-68 62t-68-62z" fill="#2E2150"/><ellipse cx="150" cy="152" rx="56" ry="60" fill="#F7C8A8" stroke="#2E2150" stroke-width="4"/><path d="M92 140q10-60 62-62 50 2 56 60q-30-8-52-38q-20 30-66 40z" fill="#2E2150"/><g class="eye"><ellipse cx="127" cy="158" rx="6" ry="9" fill="#2E2150"/></g><g class="eye"><ellipse cx="173" cy="158" rx="6" ry="9" fill="#2E2150"/></g><circle cx="115" cy="178" r="9" fill="#FF9EC4" opacity=".7"/><circle cx="185" cy="178" r="9" fill="#FF9EC4" opacity=".7"/><path d="M135 182q15 16 30 0" fill="none" stroke="#2E2150" stroke-width="4" stroke-linecap="round"/><circle cx="94" cy="170" r="6" fill="#FFE08A" stroke="#2E2150" stroke-width="3"/><circle cx="206" cy="170" r="6" fill="#FFE08A" stroke="#2E2150" stroke-width="3"/><g class="hand"><rect x="226" y="196" width="26" height="62" rx="13" fill="#F7C8A8" stroke="#2E2150" stroke-width="4" transform="rotate(-10 240 250)"/></g></svg>';
+var girl3d='<svg class="girl" viewBox="0 0 300 340" aria-label="3D illustration of a smiling girl designer waving"><defs><radialGradient id="sk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE8D6"/><stop offset="1" stop-color="#EDAA82"/></radialGradient><linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A4AA3"/><stop offset="1" stop-color="#241743"/></linearGradient><linearGradient id="tp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC9DF"/><stop offset="1" stop-color="#FF7FB0"/></linearGradient><radialGradient id="gd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF6C9"/><stop offset="1" stop-color="#F2B93B"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="6"/></filter></defs><ellipse cx="150" cy="326" rx="96" ry="11" fill="#2E2150" opacity=".22" filter="url(#bl)"/><circle cx="150" cy="60" r="30" fill="url(#hr)"/><ellipse cx="140" cy="50" rx="10" ry="6" fill="#fff" opacity=".25"/><rect x="168" y="22" width="9" height="54" rx="4" fill="url(#gd)" transform="rotate(25 172 50)"/><path d="M58 326q0-104 92-104t92 104z" fill="url(#tp)"/><path d="M78 326q4-70 40-92-34 24-36 92z" fill="#fff" opacity=".28"/><path d="M80 150q0-94 70-94t70 94q0 72-70 72t-70-72z" fill="url(#hr)"/><rect x="132" y="196" width="36" height="40" rx="16" fill="url(#sk)"/><ellipse cx="150" cy="206" rx="22" ry="8" fill="#B97752" opacity=".35"/><ellipse cx="150" cy="156" rx="57" ry="61" fill="url(#sk)"/><ellipse cx="128" cy="128" rx="20" ry="11" fill="#fff" opacity=".3"/><path d="M92 146q8-64 60-68 52 4 58 66q-32-8-54-40q-22 32-64 42z" fill="url(#hr)"/><path d="M110 100q22-18 44-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".3"/><g class="eye"><ellipse cx="127" cy="160" rx="7" ry="10" fill="#2E2150"/><circle cx="129.5" cy="156" r="2.6" fill="#fff"/></g><g class="eye"><ellipse cx="173" cy="160" rx="7" ry="10" fill="#2E2150"/><circle cx="175.5" cy="156" r="2.6" fill="#fff"/></g><circle cx="113" cy="180" r="10" fill="#FF8FB5" opacity=".55"/><circle cx="187" cy="180" r="10" fill="#FF8FB5" opacity=".55"/><path d="M136 184q14 15 28 0" fill="none" stroke="#8A3D4F" stroke-width="4" stroke-linecap="round"/><circle cx="94" cy="172" r="7" fill="url(#gd)"/><circle cx="206" cy="172" r="7" fill="url(#gd)"/><g class="hand"><rect x="226" y="196" width="28" height="64" rx="14" fill="url(#sk)" transform="rotate(-10 240 250)"/></g></svg>';
+function nav(h){document.querySelectorAll("nav a.l").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)})}
+function home(){
+ var cards=P.map(function(p){return '<a class="pc" href="#'+p.id+'" style="background:'+p.c+'"><span class="big">'+p.e+'</span><h3>'+p.n+'</h3><div>'+p.t+'</div><div style="margin-top:12px"><span class="tag">UX</span><span class="tag">UI</span></div></a>'}).join("");
+ var hob=[["✏️ Sketching","#FFE08A"],["🎨 Designing","#C8B6FF"],["🖍️ Doodling","#FFB79B"],["📓 Journaling","#A8E8CC"],["☕ Chai breaks","#FF9EC4"],["🎧 Lo-fi music","#FFE08A"]].map(function(h){return '<span class="chip" style="background:'+h[1]+'">'+h[0]+'</span>'}).join("");
+ var sk="Wireframing ✦ Prototyping ✦ User research ✦ Design systems ✦ Illustration ✦ Motion ✦ ";
+ return '<div class="hero"><div><h1><span class="w">Hi,</span> <span class="w">I’m</span> <span class="w">Priyanshi</span> 👋</h1><p style="margin:18px 0 26px">A UI/UX designer who turns confusing things into friendly, colourful experiences. I sketch first, then make it pixel-perfect.</p><a class="btn" href="#work">See my work</a> <a class="btn alt" href="#contact">Say hello</a></div><div class="stage"><div class="blob"></div>'+girl3d+'<span class="fl" style="top:2%;left:4%">⭐</span><span class="fl" style="top:12%;right:2%;animation-delay:1s">💜</span><span class="sticker" style="bottom:8%;left:-2%;background:#A8E8CC">UI/UX</span><span class="sticker" style="bottom:20%;right:-3%;background:#FFE08A;animation-delay:1.5s">sketch lover</span></div></div>'
+ +'<div class="marq"><div><span>'+sk+sk+'</span><span>'+sk+sk+'</span></div></div>'
+ +'<section id="work"><h2>Four stories I’m proud of</h2><div class="grid">'+cards+'</div></section>'
+ +'<section><div class="about"><div class="box"><h2 style="font-size:34px">About me</h2><p>I’m a designer who loves solving real problems with simple, joyful interfaces. I research people, sketch ideas on paper, then build and test them in Figma.</p></div><div class="box" style="background:var(--sun);color:#2E2150"><h2 style="font-size:34px">What I do</h2><p style="margin:0">User research, wireframes, prototypes, visual design, design systems and little illustrations that give a product its personality.</p></div></div></section>'
+ +'<section id="hobbies"><h2>When I’m not designing</h2><div class="chips">'+hob+'</div></section>'
+ +'<section style="text-align:center"><h2>Let’s make something fun</h2><a class="btn" href="#contact">Contact me</a></section>';
+}
+function proj(i){
+ var p=P[i],pr=P[(i+1)%4],pv=P[(i+3)%4];
+ var st=p.steps.map(function(s,k){return '<div class="step"><b>'+(k+1)+'. '+s[0]+'</b>'+s[1]+'</div>'}).join("");
+ return '<a class="crumb" href="#home">← Back home</a><div class="phero" style="background:'+p.c+'"><div><span class="tag">Case study '+(i+1)+' of 4</span><h1 style="margin-top:12px">'+p.n+' '+p.e+'</h1><p style="font-size:19px">'+p.intro+'</p><span class="tag">'+p.t+'</span></div><div class="phone"><i style="height:70px;background:#fff"></i><i style="flex:1;background:'+(i%2?"#C8B6FF":"#FFE08A")+'"></i><i style="height:46px;background:#FF9EC4"></i><i style="height:46px;background:#fff"></i></div></div>'
+ +'<section style="margin-top:40px"><div class="about"><div class="box"><h3 style="font-size:28px;margin-bottom:8px">My role</h3>'+p.role+'</div><div class="box"><h3 style="font-size:28px;margin-bottom:8px">Tools</h3>'+p.tools+'</div></div></section>'
+ +'<section style="margin-top:40px"><h2 style="font-size:34px">The problem</h2><p style="max-width:60ch">'+p.problem+'</p></section>'
+ +'<section style="margin-top:40px"><h2 style="font-size:34px">How I worked</h2><div class="steps">'+st+'</div></section>'
+ +'<section style="margin-top:40px"><div class="box" style="background:var(--mint);color:#2E2150"><h3 style="font-size:28px;margin-bottom:8px">The result</h3>'+p.res+'</div></section>'
+ +'<div class="pn"><a class="btn alt" href="#'+pv.id+'">← '+pv.n+'</a><a class="btn" href="#'+pr.id+'">'+pr.n+' next</a></div>';
+}
+var S=[{k:"Research",e:"🔍",c:"#E6DDFF",s:["User interviews","Surveys","Competitor analysis","Personas","Journey maps"],t:["FigJam","Miro","Google Forms","Notion"]},{k:"Design",e:"🎨",c:"#FFD9C8",s:["Wireframing","Visual design","Typography and colour","Design systems","Illustration"],t:["Figma","Adobe Illustrator","Photoshop","Procreate"]},{k:"Prototype",e:"🧩",c:"#CDF2E1",s:["Interactive prototypes","Micro-interactions","Motion design","Responsive layouts"],t:["Figma Prototype","Framer","ProtoPie","After Effects"]},{k:"Test",e:"🧪",c:"#FFF1BC",s:["Usability testing","A/B testing","Accessibility checks","Feedback analysis"],t:["Maze","UserTesting","Hotjar","Stark"]},{k:"Handoff",e:"🤝",c:"#FFCADF",s:["Developer handoff","Documentation","Stakeholder talks","Storytelling"],t:["Zeplin","Jira","Slack","Notion"]}];
+var L=[["Wireframing",95],["UI design",92],["Prototyping",90],["User research",85],["Design systems",80],["Motion",70]];
+function fil(k){document.querySelectorAll(".scard").forEach(function(c){c.style.display=(k==="All"||c.dataset.k===k)?"":"none"});document.querySelectorAll(".ft").forEach(function(b){b.style.outline=b.dataset.k===k?"3px solid #FF9EC4":"none"})}
+function skills(){
+ var f=["All"].concat(S.map(function(x){return x.k})).map(function(k,i){return '<button class="chip ft" type="button" data-k="'+k+'" onclick="fil(\''+k+'\')" style="background:'+(i?S[i-1].c:"#fff")+'">'+(i?S[i-1].e+" ":"✨ ")+k+'</button>'}).join("");
+ var cards=S.map(function(x){return '<div class="scard" data-k="'+x.k+'" style="background:'+x.c+'"><h3>'+x.e+' '+x.k+'</h3><small>Skills</small>'+x.s.map(function(s){return '<span class="tag">'+s+'</span>'}).join("")+'<small>Tools</small>'+x.t.map(function(s){return '<span class="tag t">'+s+'</span>'}).join("")+'</div>'}).join("");
+ var bars=L.map(function(l){return '<div class="bar"><span>'+l[0]+'</span><div class="tr"><i style="width:'+l[1]+'%"></i></div><span>'+l[1]+'%</span></div>'}).join("");
+ return '<a class="crumb" href="#home">← Back home</a><h1 style="font-size:clamp(34px,5.6vw,58px)">Skills and tools 🧰</h1><p style="max-width:56ch;color:var(--muted);font-size:19px;margin:14px 0 24px">Everything I use to take a design from a first question to a finished product. Pick a stage to see what I use there.</p><div class="chips">'+f+'</div><section style="margin-top:30px"><div class="grid">'+cards+'</div></section><section><h2>What I’m best at</h2><div class="box">'+bars+'</div></section><section><div class="about"><div class="box" style="background:var(--mint);color:#2E2150"><h3 style="font-size:24px;margin-bottom:8px">People skills</h3>Empathy, clear communication, giving and taking feedback, and working closely with developers and product teams.</div><div class="box" style="background:var(--sun);color:#2E2150"><h3 style="font-size:24px;margin-bottom:8px">Always learning</h3>I’m exploring AI-assisted design, accessibility and 3D interfaces.</div></div></section>';
+}
+function contact(){
+ return '<div class="hero" style="min-height:60vh"><div><h1>Let’s talk!</h1><p style="margin:16px 0 22px">Have a project, an idea or just want to say hi? Drop me a message and I’ll reply soon.</p><div class="box"><b>Email</b><br><a href="mailto:'+EMAIL+'" style="font-weight:800;word-break:break-all">'+EMAIL+'</a><br><br><button class="btn alt" id="cp" type="button">Copy email</button></div></div><div class="box"><h2 style="font-size:30px;margin-bottom:14px">Send a note</h2><div class="cf"><input id="nm" placeholder="Your name" aria-label="Your name"><input id="em" placeholder="Your email" aria-label="Your email"><textarea id="ms" rows="5" placeholder="Tell me about your idea" aria-label="Message"></textarea><button class="btn" id="sd" type="button">Send message</button></div></div></div>';
+}
+function bind(){
+ var c=document.getElementById("cp"),s=document.getElementById("sd");
+ if(c)c.onclick=function(){try{navigator.clipboard.writeText(EMAIL)}catch(e){}c.textContent="Copied! 🎉"};
+ if(s)s.onclick=function(){var b="Hi Priyanshi,%0A%0A"+encodeURIComponent(document.getElementById("ms").value)+"%0A%0A"+encodeURIComponent(document.getElementById("nm").value+" ("+document.getElementById("em").value+")");location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Hello from your portfolio")+"&body="+b};
+}
+function route(){
+ var h=(location.hash||"#home").slice(1),a=document.getElementById("app"),m=/^project-([1-4])$/.exec(h);
+ if(m)a.innerHTML=proj(+m[1]-1);
+ else if(h==="contact")a.innerHTML=contact();
+ else if(h==="skills")a.innerHTML=skills();
+ else{a.innerHTML=home();if(h==="work"||h==="hobbies")setTimeout(function(){var e=document.getElementById(h);if(e)e.scrollIntoView()},30);else window.scrollTo(0,0)}
+ if(m||h==="contact"||h==="skills")window.scrollTo(0,0);
+ nav(h);bind();
+}
+window.addEventListener("hashchange",route);route();
+window.addEventListener("pointermove",function(e){var s=document.querySelector(".stage");if(!s)return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;s.style.setProperty("--ry",(x*18)+"deg");s.style.setProperty("--rx",(-y*14)+"deg")})
+</script>
+</body>
+</html>
